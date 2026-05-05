@@ -1,3 +1,4 @@
+import json
 import tkinter
 from tkinter import messagebox
 import random
@@ -23,6 +24,10 @@ def save_to_file():
     website = website_entry.get()
     email = email_entry.get()
     password = password_entry.get()
+    new_data = {website:{
+        "email": email,
+        "password": password,
+    }}
     if len(website) == 0 or len(password) == 0:
         messagebox.showerror(title="Empty line", message="Please write all information.")
     else:
@@ -30,11 +35,20 @@ def save_to_file():
                                                                 f"Website: {website} \nEmail: {email} "
                                                                 f"\nPassword: {password}")
         if is_ok:
-            with open("data.txt", "a") as file:
-                file.write(f"{website} | {email} | {password}\n")
-            website_entry.delete(0,"end")
-            website_entry.focus()
-            password_entry.delete(0,"end")
+            try:
+                with open("data.json", "r") as file:
+                    data = json.load(file)
+            except FileNotFoundError:
+                with open("data.json", "w") as file:
+                    json.dump(new_data, file, indent=4)
+            else:
+                data.update(new_data)
+                with open("data.json", "w") as file:
+                    json.dump(data, file, indent=4)
+            finally:
+                website_entry.delete(0,"end")
+                website_entry.focus()
+                password_entry.delete(0,"end")
 
 # ---------------------------- UI SETUP ------------------------------- #
 window = tkinter.Tk()
