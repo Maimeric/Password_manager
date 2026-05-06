@@ -1,6 +1,10 @@
 {
-    "wer": {
+    "wera": {
         "email": "test@gmail.com",
-        "password": "RQ9ZM#Dy&7JNP$%"
+        "password": "werasd"
+    },
+    "qaz": {
+        "email": "test@gmail.com",
+        "password": "qaz"
     }
 }
